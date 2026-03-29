@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#050505] text-white overflow-x-hidden antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TByte Premium | The 1 Lakh Ecosystem</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#00f0ff',
+                        dark: '#0a0a0a',
+                        surface: '#121212',
+                        glass: 'rgba(255, 255, 255, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Premium Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+        /* Complex Glass & Glow Utilities */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.1);
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(0,0,0,0) 60%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        /* 3D Text Reveal */
+        .reveal-text { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); }
+        .clip-text {
+            background: linear-gradient(135deg, #fff 0%, #666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Horizontal Scroll Container */
+        .horizontal-scroll-wrapper { width: 300vw; display: flex; flex-wrap: nowrap; }
+        
+        /* Loader */
+        .loader-wrapper { position: fixed; inset: 0; background: #050505; z-index: 99999; display: flex; flex-direction: column; justify-content: center; items-center; }
+        .progress-bar { width: 0%; height: 2px; background: #00f0ff; position: absolute; top: 50%; left: 0; transition: width 0.2s; }
+        
+        /* Magnetic Button */
+        .magnetic-btn { position: relative; display: inline-flex; justify-content: center; align-items: center; cursor: pointer; }
+    </style>
+</head>
+<body class="selection:bg-brand selection:text-black">
+
+    <div class="loader-wrapper" id="loader">
+        <div class="text-center w-full absolute top-[40%]">
+            <h1 class="font-display text-4xl font-bold tracking-widest text-white/20" id="loaderText">NEXUS<span class="text-brand">.</span></h1>
+            <div class="text-brand font-mono mt-4 text-xl" id="progressText">0%</div>
+        </div>
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="ambient-glow" id="mouseGlow"></div>
+
+    <nav class="fixed w-full z-50 transition-all duration-300 py-6 px-8" id="navbar">
+        <div class="max-w-screen-2xl mx-auto flex justify-between items-center glass-card rounded-full px-8 py-4">
+            <div class="font-display font-bold text-2xl tracking-widest cursor-pointer">
+                NEXUS<span class="text-brand">.</span>
+            </div>
+            <div class="hidden lg:flex space-x-10 text-sm tracking-widest uppercase font-bold text-gray-400">
+                <a href="#flagships" class="hover:text-brand transition">Flagships</a>
+                <a href="#catalog" class="hover:text-brand transition">Full Catalog</a>
+                <a href="#compare" class="hover:text-brand transition">Compare</a>
+                <button onclick="toggleAdmin()" class="hover:text-red-500 transition"><i class="fa-solid fa-lock mr-2"></i>CRM</button>
+            </div>
+            <div class="magnetic-btn group">
+                <a href="https://wa.me/919876543210" target="_blank" class="bg-white text-black px-8 py-3 rounded-full font-bold text-sm flex items-center gap-2 hover:bg-brand transition-colors">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Auto-Buy
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?q=80&w=2000" class="w-full h-full object-cover scale-110" id="heroBg" alt="Hero">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/80 to-[#050505]"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 mt-20">
+            <div class="overflow-hidden mb-4">
+                <h2 class="hero-text font-display text-brand tracking-[0.5em] uppercase text-sm md:text-base font-bold">The Ultimate Ecosystem</h2>
+            </div>
+            <div class="overflow-hidden">
+                <h1 class="hero-text font-display text-6xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-none clip-text">
+                    TRANSCEND
+                </h1>
+            </div>
+            <div class="overflow-hidden mb-12">
+                <h1 class="hero-text font-display text-6xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-none text-transparent stroke-text" style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);">
+                    ORDINARY.
+                </h1>
+            </div>
+            
+            <p class="hero-text text-gray-400 max-w-2xl mx-auto text-lg md:text-xl font-light mb-12">
+                Access Central India's largest vault of premium smart devices. Real-time inventory. AI-powered negotiations. Zero waiting.
+            </p>
+
+            <button class="hero-text glass-card px-12 py-5 rounded-full font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-500 flex items-center mx-auto gap-4">
+                Enter The Vault <i class="fa-solid fa-arrow-down animate-bounce"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="flagships" class="relative overflow-hidden bg-[#050505] py-20">
+        <div class="max-w-screen-2xl mx-auto px-8 mb-10">
+            <h2 class="font-display text-4xl md:text-6xl font-bold"><span class="text-brand">///</span> FLAGSHIP SERIES</h2>
+        </div>
+        
+        <div class="horizontal-scroll-container h-screen flex items-center">
+            <div class="horizontal-scroll-wrapper px-8 gap-10" id="horizontalWrapper">
+                
+                <div class="w-[80vw] md:w-[60vw] h-[70vh] glass-card rounded-3xl p-10 flex flex-col md:flex-row items-center justify-between relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-transparent z-0"></div>
+                    <div class="relative z-10 md:w-1/2">
+                        <span class="bg-white/10 text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6 inline-block">Titanium Pro</span>
+                        <h3 class="text-5xl md:text-7xl font-display font-bold mb-4">iPhone 15<br>Pro Max</h3>
+                        <p class="text-gray-400 text-lg mb-8">Forged in titanium. Powered by the A17 Pro chip. The ultimate photographic powerhouse.</p>
+                        <div class="text-4xl font-light font-display mb-8">₹1,59,900</div>
+                        <button class="bg-brand text-black px-8 py-4 rounded-full font-bold hover:shadow-[0_0_30px_rgba(0,240,255,0.5)] transition">Reserve Now</button>
+                    </div>
+                    <div class="relative z-10 md:w-1/2 h-full flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=800" class="h-full object-contain group-hover:scale-110 group-hover:rotate-6 transition duration-1000 mix-blend-screen opacity-80" alt="iPhone">
+                    </div>
+                </div>
+
+                <div class="w-[80vw] md:w-[60vw] h-[70vh] glass-card rounded-3xl p-10 flex flex-col md:flex-row items-center justify-between relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-900/40 to-transparent z-0"></div>
+                    <div class="relative z-10 md:w-1/2">
+                        <span class="bg-purple-500/20 text-purple-300 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6 inline-block">Galaxy AI</span>
+                        <h3 class="text-5xl md:text-7xl font-display font-bold mb-4">S24 Ultra<br>Titanium</h3>
+                        <p class="text-gray-400 text-lg mb-8">Welcome to the era of mobile AI. 200MP camera and built-in S-Pen for infinite creativity.</p>
+                        <div class="text-4xl font-light font-display mb-8">₹1,29,999</div>
+                        <button class="bg-purple-500 text-white px-8 py-4 rounded-full font-bold hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] transition">Reserve Now</button>
+                    </div>
+                    <div class="relative z-10 md:w-1/2 h-full flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=800" class="h-full object-contain group-hover:scale-110 group-hover:-rotate-6 transition duration-1000 mix-blend-screen opacity-80" alt="Samsung">
+                    </div>
+                </div>
+
+                <div class="w-[80vw] md:w-[60vw] h-[70vh] glass-card rounded-3xl p-10 flex flex-col md:flex-row items-center justify-between relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-900/40 to-transparent z-0"></div>
+                    <div class="relative z-10 md:w-1/2">
+                        <span class="bg-green-500/20 text-green-300 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6 inline-block">Hasselblad Gen 4</span>
+                        <h3 class="text-5xl md:text-7xl font-display font-bold mb-4">OnePlus 12<br>Pro 5G</h3>
+                        <p class="text-gray-400 text-lg mb-8">Smooth beyond belief. 100W SuperVOOC charging and the brightest display ever made.</p>
+                        <div class="text-4xl font-light font-display mb-8">₹69,999</div>
+                        <button class="bg-green-500 text-black px-8 py-4 rounded-full font-bold hover:shadow-[0_0_30px_rgba(34,197,94,0.5)] transition">Reserve Now</button>
+                    </div>
+                    <div class="relative z-10 md:w-1/2 h-full flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1706606991536-e39841f3e580?q=80&w=800" class="h-[80%] object-contain group-hover:scale-110 transition duration-1000 mix-blend-screen opacity-80" alt="OnePlus">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="py-32 px-4 relative z-10">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="font-display text-4xl md:text-6xl font-bold mb-4">THE FULL VAULT.</h2>
+                    <p class="text-gray-400 text-lg">Live inventory. Sorted by brand. Powered by real-time data.</p>
+                </div>
+                
+                <div class="flex gap-4 w-full md:w-auto overflow-x-auto pb-2">
+                    <button class="filter-btn active bg-brand text-black px-6 py-2 rounded-full font-bold" data-filter="all">All</button>
+                    <button class="filter-btn glass-card px-6 py-2 rounded-full font-bold hover:bg-white hover:text-black transition" data-filter="Apple">Apple</button>
+                    <button class="filter-btn glass-card px-6 py-2 rounded-full font-bold hover:bg-white hover:text-black transition" data-filter="Samsung">Samsung</button>
+                    <button class="filter-btn glass-card px-6 py-2 rounded-full font-bold hover:bg-white hover:text-black transition" data-filter="Google">Google</button>
+                    <button class="filter-btn glass-card px-6 py-2 rounded-full font-bold hover:bg-white hover:text-black transition" data-filter="Other">Others</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="catalogGrid">
+                </div>
+        </div>
+    </section>
+
+    <section id="compare" class="py-32 px-4 bg-[#080808] border-y border-white/5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-center mb-16">HEAD TO HEAD</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                <div class="w-full md:w-2/5 glass-card p-6 rounded-3xl">
+                    <select id="compare1" class="w-full bg-dark border border-white/10 text-white rounded-lg p-4 font-bold outline-none focus:border-brand transition mb-8 text-lg" onchange="updateCompare()">
+                        </select>
+                    <div id="c1-stats" class="text-center opacity-0 transition-opacity duration-500">
+                        <img src="" id="c1-img" class="h-48 mx-auto mb-6 object-contain mix-blend-screen">
+                        <h3 id="c1-name" class="font-display text-2xl font-bold mb-2">Select Device</h3>
+                        <p id="c1-price" class="text-brand font-mono text-xl mb-6">--</p>
+                        <div class="space-y-4 text-sm text-gray-400 text-left">
+                            <div class="flex justify-between border-b border-white/10 pb-2"><span>Processor</span> <span id="c1-cpu" class="text-white font-bold">--</span></div>
+                            <div class="flex justify-between border-b border-white/10 pb-2"><span>Camera</span> <span id="c1-cam" class="text-white font-bold">--</span></div>
+                            <div class="flex justify-between border-b border-white/10 pb-2"><span>Battery</span> <span id="c1-bat" class="text-white font-bold">--</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-4xl font-display font-black text-white/20">VS</div>
+
+                <div class="w-full md:w-2/5 glass-card p-6 rounded-3xl">
+                    <select id="compare2" class="w-full bg-dark border border-white/10 text-white rounded-lg p-4 font-bold outline-none focus:border-brand transition mb-8 text-lg" onchange="updateCompare()">
+                        </select>
+                    <div id="c2-stats" class="text-center opacity-0 transition-opacity duration-500">
+                        <img src="" id="c2-img" class="h-48 mx-auto mb-6 object-contain mix-blend-screen">
+                        <h3 id="c2-name" class="font-display text-2xl font-bold mb-2">Select Device</h3>
+                        <p id="c2-price" class="text-brand font-mono text-xl mb-6">--</p>
+                        <div class="space-y-4 text-sm text-gray-400 text-left">
+                            <div class="flex justify-between border-b border-white/10 pb-2"><span>Processor</span> <span id="c2-cpu" class="text-white font-bold">--</span></div>
+                            <div class="flex justify-between border-b border-white/10 pb-2"><span>Camera</span> <span id="c2-cam" class="text-white font-bold">--</span></div>
+                            <div class="flex justify-between border-b border-white/10 pb-2"><span>Battery</span> <span id="c2-bat" class="text-white font-bold">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 text-center relative px-4">
+        <div class="absolute inset-0 bg-brand/5 blur-[150px]"></div>
+        <h2 class="font-display text-5xl md:text-7xl font-bold mb-8">READY TO UPGRADE?</h2>
+        <p class="text-gray-400 text-xl max-w-2xl mx-auto mb-12">Connect with our AI automated system to check live stock, arrange EMI, and book delivery instantly.</p>
+        <a href="https://wa.me/919876543210" target="_blank" class="inline-block bg-white text-black px-12 py-5 rounded-full font-bold text-lg hover:scale-105 hover:bg-brand transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+            <i class="fa-brands fa-whatsapp mr-2"></i> Launch WhatsApp AI
+        </a>
+    </section>
+
+    <div id="adminPanel" class="fixed inset-y-0 right-0 w-full md:w-[600px] bg-dark border-l border-white/10 z-[100] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center bg-surface">
+            <h2 class="text-2xl font-display font-bold"><i class="fa-solid fa-chart-pie text-brand mr-3"></i>Live CRM Dashboard</h2>
+            <button onclick="toggleAdmin()" class="text-gray-400 hover:text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="p-6 flex-grow overflow-y-auto">
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="bg-surface p-5 rounded-xl border border-white/5">
+                    <p class="text-gray-400 text-xs uppercase tracking-widest mb-2">Today's Revenue</p>
+                    <h3 class="text-3xl font-mono font-bold text-white">₹8.4L</h3>
+                    <p class="text-green-400 text-xs mt-2"><i class="fa-solid fa-arrow-up"></i> 14% vs Last Week</p>
+                </div>
+                <div class="bg-surface p-5 rounded-xl border border-white/5">
+                    <p class="text-gray-400 text-xs uppercase tracking-widest mb-2">AI Chats Handled</p>
+                    <h3 class="text-3xl font-mono font-bold text-brand">342</h3>
+                    <p class="text-gray-500 text-xs mt-2">Saved 6.5 hours</p>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4 border-b border-white/10 pb-2">Recent WhatsApp Leads</h3>
+            <div class="space-y-3">
+                <div class="bg-surface p-4 rounded-lg flex justify-between items-center border border-white/5">
+                    <div>
+                        <p class="font-bold">Rahul Sharma</p>
+                        <p class="text-xs text-gray-400">Looking for S24 Ultra • EMI Info Sent</p>
+                    </div>
+                    <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded text-xs">Hot Lead</span>
+                </div>
+                <div class="bg-surface p-4 rounded-lg flex justify-between items-center border border-white/5">
+                    <div>
+                        <p class="font-bold">Priya Patel</p>
+                        <p class="text-xs text-gray-400">iPhone 15 Pink 128GB • Link Clicked</p>
+                    </div>
+                    <span class="bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded text-xs">Pending</span>
+                </div>
+                <div class="bg-surface p-4 rounded-lg flex justify-between items-center border border-white/5">
+                    <div>
+                        <p class="font-bold">Amit K.</p>
+                        <p class="text-xs text-gray-400">Repair Inquiry (Display broken)</p>
+                    </div>
+                    <span class="bg-brand/20 text-brand px-3 py-1 rounded text-xs">Booked</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="adminOverlay" onclick="toggleAdmin()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] opacity-0 pointer-events-none transition-opacity duration-500"></div>
+
+    <script>
+        // --- 1. THE MASSIVE PRODUCT DATABASE ---
+        // This is what justifies the robust catalog. All models included.
+        const products = [
+            // Apple
+            { id: 'ip15pm', brand: 'Apple', name: 'iPhone 15 Pro Max', price: '₹1,59,900', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=400', cpu: 'A17 Pro', cam: '48MP + 5x Telephoto', bat: '4422 mAh', tag: 'Flagship' },
+            { id: 'ip15p', brand: 'Apple', name: 'iPhone 15 Pro', price: '₹1,34,900', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=400', cpu: 'A17 Pro', cam: '48MP + 3x Telephoto', bat: '3274 mAh', tag: 'Bestseller' },
+            { id: 'ip15', brand: 'Apple', name: 'iPhone 15', price: '₹79,900', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=400', cpu: 'A16 Bionic', cam: '48MP Advanced', bat: '3349 mAh', tag: '' },
+            { id: 'ip14', brand: 'Apple', name: 'iPhone 14', price: '₹69,900', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=400', cpu: 'A15 Bionic', cam: '12MP Dual', bat: '3279 mAh', tag: 'Sale' },
+            
+            // Samsung
+            { id: 's24u', brand: 'Samsung', name: 'Galaxy S24 Ultra', price: '₹1,29,999', img: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=400', cpu: 'Snapdragon 8 Gen 3', cam: '200MP + 50MP', bat: '5000 mAh', tag: 'AI Powered' },
+            { id: 's24p', brand: 'Samsung', name: 'Galaxy S24+', price: '₹99,999', img: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=400', cpu: 'Exynos 2400', cam: '50MP Triple', bat: '4900 mAh', tag: '' },
+            { id: 's24', brand: 'Samsung', name: 'Galaxy S24', price: '₹79,999', img: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=400', cpu: 'Exynos 2400', cam: '50MP Triple', bat: '4000 mAh', tag: 'Compact' },
+            { id: 'zfold5', brand: 'Samsung', name: 'Galaxy Z Fold 5', price: '₹1,54,999', img: 'https://images.unsplash.com/photo-1585060544812-6b45742d762f?q=80&w=400', cpu: 'Snapdragon 8 Gen 2', cam: '50MP Foldable', bat: '4400 mAh', tag: 'Foldable' },
+            
+            // Google
+            { id: 'p8p', brand: 'Google', name: 'Pixel 8 Pro', price: '₹1,06,999', img: 'https://images.unsplash.com/photo-1598327105666-5b89351cb31b?q=80&w=400', cpu: 'Tensor G3', cam: '50MP AI Camera', bat: '5050 mAh', tag: 'Camera King' },
+            { id: 'p8', brand: 'Google', name: 'Pixel 8', price: '₹75,999', img: 'https://images.unsplash.com/photo-1598327105666-5b89351cb31b?q=80&w=400', cpu: 'Tensor G3', cam: '50MP AI Dual', bat: '4575 mAh', tag: '' },
+            { id: 'p7a', brand: 'Google', name: 'Pixel 7a', price: '₹43,999', img: 'https://images.unsplash.com/photo-1598327105666-5b89351cb31b?q=80&w=400', cpu: 'Tensor G2', cam: '64MP Dual', bat: '4385 mAh', tag: 'Value' },
+            
+            // OnePlus & Others
+            { id: 'op12', brand: 'Other', name: 'OnePlus 12', price: '₹69,999', img: 'https://images.unsplash.com/photo-1706606991536-e39841f3e580?q=80&w=400', cpu: 'Snapdragon 8 Gen 3', cam: '50MP Hasselblad', bat: '5400 mAh', tag: 'Fast Charge' },
+            { id: 'op12r', brand: 'Other', name: 'OnePlus 12R', price: '₹39,999', img: 'https://images.unsplash.com/photo-1706606991536-e39841f3e580?q=80&w=400', cpu: 'Snapdragon 8 Gen 2', cam: '50MP Sony IMX', bat: '5500 mAh', tag: 'Gaming' },
+            { id: 'iq12', brand: 'Other', name: 'iQOO 12 5G', price: '₹52,999', img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbfd?q=80&w=400', cpu: 'Snapdragon 8 Gen 3', cam: '50MP Astro', bat: '5000 mAh', tag: 'Performance' },
+            { id: 'x14', brand: 'Other', name: 'Xiaomi 14', price: '₹69,999', img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbfd?q=80&w=400', cpu: 'Snapdragon 8 Gen 3', cam: '50MP Leica Optics', bat: '4610 mAh', tag: 'Leica' },
+            { id: 'vX100', brand: 'Other', name: 'Vivo X100 Pro', price: '₹89,999', img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbfd?q=80&w=400', cpu: 'Dimensity 9300', cam: '50MP Zeiss APO', bat: '5400 mAh', tag: 'Zeiss' }
+        ];
+
+        // --- 2. PRELOADER & INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            let progress = 0;
+            const progText = document.getElementById('progressText');
+            const progBar = document.getElementById('progressBar');
+            
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5;
+                if(progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    gsap.to('#loader', {yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5});
+                    initAnimations();
+                }
+                progText.innerText = progress + '%';
+                progBar.style.width = progress + '%';
+            }, 100);
+
+            renderCatalog('all');
+            initCompareSelects();
+        });
+
+        // --- 3. DYNAMIC RENDERING LOGIC ---
+        function renderCatalog(filterBrand) {
+            const grid = document.getElementById('catalogGrid');
+            grid.innerHTML = '';
+            
+            let filtered = products;
+            if(filterBrand !== 'all') {
+                filtered = products.filter(p => p.brand === filterBrand);
+            }
+
+            filtered.forEach((p, index) => {
+                const tagHtml = p.tag ? `<span class="absolute top-4 left-4 bg-brand/20 text-brand px-3 py-1 rounded text-xs font-bold uppercase backdrop-blur-md z-10 border border-brand/30">${p.tag}</span>` : '';
+                
+                const card = `
+                    <div class="glass-card rounded-2xl p-6 relative overflow-hidden group cursor-pointer" style="animation: fadeUp 0.5s ease forwards ${index * 0.05}s; opacity: 0; transform: translateY(20px);">
+                        ${tagHtml}
+                        <div class="h-48 w-full flex items-center justify-center mb-6 relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-full blur-xl"></div>
+                            <img src="${p.img}" class="h-full object-contain mix-blend-screen opacity-70 group-hover:opacity-100 group-hover:scale-110 transition duration-500" alt="${p.name}">
+                        </div>
+                        <p class="text-gray-500 text-xs tracking-widest uppercase mb-1">${p.brand}</p>
+                        <h3 class="font-display font-bold text-xl mb-2">${p.name}</h3>
+                        <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-4">
+                            <span class="font-mono text-lg font-bold text-brand">${p.price}</span>
+                            <button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-brand group-hover:text-black transition"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Filter Buttons Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-brand', 'text-black');
+                    b.classList.add('glass-card', 'text-white');
+                });
+                e.target.classList.remove('glass-card', 'text-white');
+                e.target.classList.add('bg-brand', 'text-black');
+                renderCatalog(e.target.dataset.filter);
+            });
+        });
+
+        // --- 4. COMPARE ENGINE LOGIC ---
+        function initCompareSelects() {
+            const s1 = document.getElementById('compare1');
+            const s2 = document.getElementById('compare2');
+            let options = '<option value="">Select Device</option>';
+            
+            products.forEach(p => {
+                options += `<option value="${p.id}">${p.name}</option>`;
+            });
+            
+            s1.innerHTML = options;
+            s2.innerHTML = options;
+            
+            // Set defaults
+            s1.value = 'ip15pm';
+            s2.value = 's24u';
+            updateCompare();
+        }
+
+        function updateCompare() {
+            const v1 = document.getElementById('compare1').value;
+            const v2 = document.getElementById('compare2').value;
+
+            if(v1) {
+                const p1 = products.find(p => p.id === v1);
+                document.getElementById('c1-img').src = p1.img;
+                document.getElementById('c1-name').innerText = p1.name;
+                document.getElementById('c1-price').innerText = p1.price;
+                document.getElementById('c1-cpu').innerText = p1.cpu;
+                document.getElementById('c1-cam').innerText = p1.cam;
+                document.getElementById('c1-bat').innerText = p1.bat;
+                document.getElementById('c1-stats').style.opacity = 1;
+            } else {
+                document.getElementById('c1-stats').style.opacity = 0;
+            }
+
+            if(v2) {
+                const p2 = products.find(p => p.id === v2);
+                document.getElementById('c2-img').src = p2.img;
+                document.getElementById('c2-name').innerText = p2.name;
+                document.getElementById('c2-price').innerText = p2.price;
+                document.getElementById('c2-cpu').innerText = p2.cpu;
+                document.getElementById('c2-cam').innerText = p2.cam;
+                document.getElementById('c2-bat').innerText = p2.bat;
+                document.getElementById('c2-stats').style.opacity = 1;
+            } else {
+                document.getElementById('c2-stats').style.opacity = 0;
+            }
+        }
+
+        // --- 5. CRM TOGGLE LOGIC ---
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            const overlay = document.getElementById('adminOverlay');
+            
+            if(panel.classList.contains('translate-x-full')) {
+                panel.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                panel.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // --- 6. GSAP ANIMATIONS & EFFECTS ---
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Text Stagger
+            gsap.from(".hero-text", {
+                y: 100,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.1,
+                ease: "power4.out"
+            });
+
+            // Hero Parallax Image
+            gsap.to("#heroBg", {
+                yPercent: 30,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "section",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+            // Navbar Blur on Scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if(window.scrollY > 50) {
+                    nav.classList.add('bg-[#050505]/80', 'backdrop-blur-xl', 'border-b', 'border-white/5');
+                } else {
+                    nav.classList.remove('bg-[#050505]/80', 'backdrop-blur-xl', 'border-b', 'border-white/5');
+                }
+            });
+
+            // Horizontal Scroll Section (The wow factor)
+            let wrap = document.getElementById("horizontalWrapper");
+            gsap.to(wrap, {
+                x: () => -(wrap.scrollWidth - window.innerWidth) + "px",
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#flagships",
+                    pin: true,
+                    scrub: 1,
+                    start: "top top",
+                    end: () => "+=" + wrap.scrollWidth
+                }
+            });
+
+            // Magnetic Button Effect
+            const magnetics = document.querySelectorAll('.magnetic-btn');
+            magnetics.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: 'power2.out' });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
+                });
+            });
+
+            // Ambient Mouse Glow
+            const glow = document.getElementById('mouseGlow');
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(glow, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+        }
+    </script>
+    
+    <style>
+        /* CSS Animation for injected cards */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
